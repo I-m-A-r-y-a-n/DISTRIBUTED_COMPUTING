@@ -9,7 +9,9 @@ public class CalculatorClient {
             LocateRegistry.getRegistry(host, 1099);
             CalculatorService service =
             (CalculatorService) registry.lookup("CalculatorService");
-            int result = service.add(10, 20);
+            int result = service.add(100, 200);
+            System.out.println("Result received from server: " + result);
+            result = service.add(50, 70);
             System.out.println("Result received from server: " + result);
         } catch (Exception e) {
             e.printStackTrace();
